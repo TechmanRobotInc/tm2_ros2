@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="tm5-900">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Create a dummy root link and a fixed joint to eliminate the KDL warning about base_link having inertia -->
+    <link name="world" />
+
+    <joint name="world_to_base_joint" type="fixed">
+        <parent link="world" />
+        <child link="base_link" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </joint>
+
+    <!-- Import tm5-900 urdf file -->
+    <xacro:include filename="$(find tm5_900_description)/xacro/tm5-900.urdf.xacro" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="tm5-900.ros2_control.xacro" />
+
+
+    <xacro:tm5-900_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+
+</robot>

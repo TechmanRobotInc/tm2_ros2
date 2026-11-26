@@ -172,7 +172,7 @@ The `TM_Cobots_SDF` repository provides default lightweight TM SDF models (inclu
 - **Docs:** [Usage Guideline](https://github.com/TechmanRobotInc/TM_Cobots_SDF/blob/main/README.md)
 
 > [!TIP]
-> The standard practice is to parse Xacro (or convert it into URDF) and spawn it directly in Gazebo using `ros_gz_sim` (as implemented in the [`tm_gazebo`](https://github.com/TechmanRobotInc/tm2_ros2/tree/jazzy/tm_gazebo/) package).
+> The standard practice is to parse Xacro (or convert it into URDF) and spawn it directly in Gazebo using `ros_gz_sim` (which will be released in the [`tm_gazebo`](https://github.com/TechmanRobotInc/tm2_ros2/tree/jazzy/tm_gazebo/)).
 <div> </div>
 
 ## 7. Generating Robot-Specific Kinematics Files
@@ -188,7 +188,25 @@ This section describes how to utilize the provided extraction script to retrieve
 > If you only require the standard **nominal model** for basic visualization or general control simulations, you can safely skip this calibration process.
 <div> </div>
 
-## 8. Technical Support & Contact Us [![Email](https://img.shields.io/badge/-Email-c14438?style=flat&logo=Gmail&logoColor=white)](mailto:tmsales@tm-robot.com)
+## 8. Advanced Ecosystem Integrations
+
+This section demonstrates how to integrate external ROS 2 software stacks to extend the Techman Robot platform for advanced motion planning, high-fidelity physics simulation, and automated benchmarking capabilities.
+
+#### ❖ `MoveIt 2` — Motion Planning Framework (`TM_Cobots_ROS2_Moveit2`)
+The `tm_moveit` package provides the official MoveIt 2 configuration packages and visualization assets for advanced kinematic path planning, collision checking, and execution.
+
+- **Main Repo:** [TM_Cobots_ROS2_Moveit2](https://github.com/TechmanRobotInc/TM_Cobots_ROS2_Moveit2/)
+- **Docs:** [Usage Guideline](./doc/tm_jazzy_ecosystem_moveit.md)
+
+> [!TIP]
+> The default [`tm_moveit`](https://github.com/TechmanRobotInc/tm2_ros2/tree/jazzy/tm_moveit/) package included inside this localized `tm2_ros2` repository only contains pre-configured MoveIt 2 pipelines for the following baseline models:<br/>
+> &emsp;**TM12S Cobots Series:** &ensp;TM12S profile only<br/>
+> &emsp;**TM5-900 Cobots Series:** &ensp;TM5-900 profile only<br/>
+> 
+> If your project deployment requires alternative robotic arm setups, please download the comprehensive model configuration files from the main official [TM MoveIt 2 Configuration Profiles Repository](https://github.com/TechmanRobotInc/TM_Cobots_ROS2_Moveit2/).
+<div> </div>
+
+## 9. Technical Support & Contact Us [![Email](https://img.shields.io/badge/-Email-c14438?style=flat&logo=Gmail&logoColor=white)](mailto:tmsales@tm-robot.com)
 
 Access to advanced software packages, user manuals, and detailed technical documentation requires active credentials on the official [TM Download Center](https://www.tm-robot.com/en/support/download-center/).<br/>
 For further support and service, please contact us: [TM Contact Us](https://www.tm-robot.com/en/support/contact-us/) | 📞 [+886-3-3288350](tel:+88633288350)
