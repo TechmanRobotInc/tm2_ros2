@@ -12,7 +12,7 @@ The **TM ROS Driver** enables communication nodes with Techman Robot controllers
 In addition to the core driver, related resources such as sample programs, GUI debugging tools, and simulation description files required for **MoveIt** or **Gazebo** are also provided.
 
 > [!NOTE]
-> This manual applies to **TMflow Version 2.14 or above** and adapts to HW5.0 mainly.
+> This manual applies to **TMflow Version 2.14 or above** and adapts to **HW5.0 or above** mainly.
 
 ## 2. Technical Features & Architecture
 
@@ -173,6 +173,15 @@ The `TM_Cobots_SDF` repository provides default lightweight TM SDF models (inclu
 
 > [!TIP]
 > The standard practice is to parse Xacro (or convert it into URDF) and spawn it directly in Gazebo using `ros_gz_sim` (which will be released in the [`tm_gazebo`](https://github.com/TechmanRobotInc/tm2_ros2/tree/jazzy/tm_gazebo/)).
+
+---
+
+#### ❖ `USD` — Universal Scene Description (`TM_Cobots_USD`)
+The `TM_Cobots_USD` repository provides the official TM Cobots USD resources for use by **NVIDIA Isaac Sim** and **Isaac Lab**.
+
+- **Main Repo:** [TM_Cobots_USD](https://github.com/TechmanRobotInc/TM_Cobots_USD/)
+- **Description Format:** USD
+- **Docs:** [Usage Guideline](https://github.com/TechmanRobotInc/TM_Cobots_USD/blob/main/README.md)
 <div> </div>
 
 ## 7. Generating Robot-Specific Kinematics Files
@@ -203,7 +212,7 @@ The `tm_moveit` package provides the official MoveIt 2 configuration packages an
 > &emsp;**TM12S Cobots Series:** &ensp;TM12S profile only<br/>
 > &emsp;**TM5-900 Cobots Series:** &ensp;TM5-900 profile only<br/>
 > 
-> If your project deployment requires alternative robotic arm setups, please download the comprehensive model configuration files from the main official [TM MoveIt 2 Configuration Profiles Repository](https://github.com/TechmanRobotInc/TM_Cobots_ROS2_Moveit2/).
+> If your project deployment requires alternative cobot setups, please download the comprehensive model configuration files from the main official [TM MoveIt 2 Configuration Profiles Repository](https://github.com/TechmanRobotInc/TM_Cobots_ROS2_Moveit2/).
 <div> </div>
 
 ## 9. Technical Support & Contact Us [![Email](https://img.shields.io/badge/-Email-c14438?style=flat&logo=Gmail&logoColor=white)](mailto:tmsales@tm-robot.com)

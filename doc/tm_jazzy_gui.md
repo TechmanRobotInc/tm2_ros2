@@ -18,40 +18,38 @@ This chapter describes a simplified GUI for displaying tm_driver connection stat
 
 ## &sect; Prerequisites
 > 1. To use this package, make sure your ROS PC is installed correctly.
-> 2. The user has successfully configured the network settings of the TM Robot and the user's PC in the same subnet. In other words, users have been able to ping the remote system on the same subnet successfully.
->>:bulb: Tip:  For example, set the user computer IP address and remote TM Robot to 192.168.10.30 and 192.168.10.2 (Netmask: 255.255.255.0). Users can ping the remote IP address 192.168.10.2 by typing "ping 192.168.10.2".<br>
+> 2. The user has successfully configured the network settings of the TM Robot and the user's PC on the same subnet. In other words, users have been able to ping the remote system on the same subnet successfully.
+>>:bulb: Tip: For example, set the user computer's IP address and the remote TM Robot's IP address to 192.168.10.30 and 192.168.10.2 (Netmask: 255.255.255.0). Users can ping the remote IP address 192.168.10.2 by typing "ping 192.168.10.2".<br>
 >
 <br/>
 
-   <img src="./figures/ping_target_host.png" width="1000" height="220">
+  <img src="./figures/ping_target_host.png" width="1000" height="220">
 
-> 3. The user already knows how to use _TMflow 2_ programming, especially to configure TM ROS _Ethernet Slave_ "Data Table Setting" and the Listen nodes programming through a flow project. In other words, the user has created and completed the Listen task with the TM ROS setting of a TMflow software process project.
->>:bulb: Tip: The user can refer to the chapter introduced in the main text: _3. TM ROS driver usage and installation_ for quick and easy setup, or refer to the _Software Manual TMflow_ for details.
+> 3. The user already knows how to use _TMflow 2_ programming, especially to configure TM ROS _Ethernet Slave_ "Data Table Setting" and the Listen node programming through a flow project. In other words, the user has created and completed the Listen task with the TM ROS setting of a TMflow software process project.
+>>:bulb: Tip: The user can refer to the chapter introduced in the main text: _3. TM ROS Driver Usage and Installation_ for quick and easy setup, or refer to the _Software Manual TMflow_ for details.
 >
-> 4. Remember to press the Play/Pause (&#9658;) button on the Robot Stick to start running this Listen task project under auto Mode.
+> 4. Remember to press the Play/Pause (&#9658;) button on the Robot Stick to start running this Listen task project under Auto Mode.
 >>:bulb: Tip: If under Manual Mode, it requires the trigger of the _Enabling Switch_ function. Therefore, the user needs to press and hold the __Enabling Switch__ button slightly and continuously to press the Play/Pause (&#9658;) button to run the operation. The user can select to suspend _Enabling Switch_ on the UI of _TMflow_ &rArr;  Configuration &rArr; Safety, and the triggering effect of _Enabling Switch_ will be disabled. For details of the _Enabling Switch_ function, refer to the relevant contents in the _Safety Manual_ or the _Software Manual TMflow_.
 >
 <br/>
 
-   <img src="./figures/suspend_enabling switch_on.png" width="1000" height="320">
-
-
+  <img src="./figures/suspend_enabling_switch_on.png" width="1000" height="320">
 
 ## &sect; Usage with GUI debugging on the external Linux PC
-> Note: If the user has even successfully built a specific code(tm2_ros2), the user only needs to change to the TM driver workspace path  ``cd ~/tm2_ws``, and then directly refer to steps 5~6 below.<br/>
-> 1. Type to create a root workspace directory by starting a terminal: For example,  ``tm2_ws`` or ``catkin_ws``, then type to change the current directory into the workspace directory path.<br/>
+> Note: If the user has already successfully built specific code (tm2_ros2), the user only needs to change to the TM driver workspace path ``cd ~/tm2_ws``, and then directly refer to steps 4~5 below.<br/>
+> 1. Create a root workspace directory by opening a terminal (e.g., ``tm2_ws`` or ``ros2_ws``), then change to the workspace directory.<br/>
 ``mkdir ~/tm2_ws``<br/>
 ``cd ~/tm2_ws``<br/>
 > 2. Clone the TM driver of the git repository into the current directory by typing<br/>
 ``git clone https://github.com/TechmanRobotInc/tm2_ros2.git -b jazzy``<br/>
-> 3. At the workspace directory to build the download packages and source 'setup.bash' in this workspace to make the workspace visible to ROS.<br/>
+> 3. In the workspace directory, build the downloaded packages and source 'setup.bash' in this workspace to make the workspace visible to ROS.<br/>
 **Note**: Have you set ``source /opt/ros/jazzy/setup.bash`` ready? Make sure to obtain the correct setup file according to your workspace hierarchy, and then type the following below to compile.<br/>
 ``colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release``<br/>
 ``source ./install/setup.bash``<br/>
 > 4. In a new terminal: Source setup.bash in the workspace path and run the driver to connect to TM Robot by typing<br/>
 ``source ./install/setup.bash``<br/>
 ``ros2 run tm_driver tm_driver robot_ip:=<robot_ip_address>``<br/>
-The <robot_ip_address> is the IP address of the TM Robot. The user can get it through TM Flow, for example, 192.168.10.2<br/>
+The ``<robot_ip_address>`` is the IP address of the TM Robot. The user can get it through TMflow, for example, 192.168.10.2<br/>
 > 5. In another new terminal: Source setup.bash in the workspace path and start GUI debug by typing<br/>
 ``source ./install/setup.bash``<br/>
 ``ros2 run tm_inspect robot_ui``<br/>

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16.3)
-project(demo)
+project(tm_demo)
 
 # Default to C99
 if(NOT CMAKE_C_STANDARD)
@@ -18,6 +18,9 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+find_package(rclpy REQUIRED)
+
 # uncomment the following section in order to fill in
 # further dependencies manually.
 find_package(rclcpp REQUIRED)
@@ -260,6 +263,15 @@ ament_target_dependencies(demo_leave_listen_node
 
 install(TARGETS
   demo_leave_listen_node
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+# Python scripts installation
+install(PROGRAMS
+  scripts/demo_ask_item.py
+  scripts/demo_set_positions.py
+  scripts/demo_ask_write_item.py
+  scripts/demo_queue_tag.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
